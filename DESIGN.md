@@ -60,3 +60,57 @@ Preserved approved identity and section order, following Unslop by Damir Sokolov
 
 ## Background-led direction — 16 November 2026
 Henry requested photographs as backgrounds. Daisy and Honeybee now use the existing responsive images as full-bleed hero backdrops, with dark readability scrims and an honest illustrative-photo caption. The image remains a native responsive img behind the content rather than a CSS download so source selection and priority are preserved. Barbers have no saved shop photography: their former boxed wordmarks now form oversized decorative backgrounds across the hero, retaining their identities without implying stock photos are their premises. No new photography, factual claims, dependencies or motion.
+
+## Specific-website-design pass — 22 December 2026
+
+**Idea sentence.** This page feels like standing at the card rack in Daisy Daisy because the first screen is a real rose photograph with the shop's promise over it, and the thing a visitor builds is a shortlist of occasions that writes itself into an email to the shop.
+
+**Real material used.** Shop name; 17 Station Road, Llanishen, Cardiff CF14 5LS; 029 2075 6793; rebekahellaltd@gmail.com; hours Mon–Fri 9am–5pm, Sat 9am–4pm, Sun closed; independent card and gift shop; cards, wrap and gifts for every occasion; the thirteen self-hosted Unsplash flower photographs (labelled illustrative, not stock or premises); the existing shortlist, occasion filter, gallery viewer and request form. No prices, reviews, staff or claims were added.
+
+**References (idea copied, not layout or assets).**
+1. A florist's rose close-up: one real rose photograph filling the first screen, the shop's promise set over the quiet side of the frame. Reasons: (a) the supplied rose photograph is the strongest real asset and carries the mood without a stock scene; (b) one flower at true scale reads as a card shop with taste, not a template; (c) the dark scrim keeps cream text legible without a boxed hero card.
+2. A greetings-card back page: a short list of occasions the visitor is thinking about, built as they browse. Reasons: (a) people buy cards by occasion, not by SKU; (b) the shortlist is the shop's real mechanic and needs no prices; (c) the filter chips let the same rack answer "birthday" or "wedding" in one tap.
+3. A shop counter note: the shortlist becomes a written enquiry the visitor sends from their own email app. Reasons: (a) the site prepares an email, it does not take orders; (b) the reference and the "nothing has been sent yet" line make the handoff honest; (c) the shop confirms design, stock and price when it replies.
+
+**Builder's defaults, and what replaced each.**
+- Seven first-screen text sizes mobile (11.5, 12, 13, 14, 16, 22, 48) / six desktop (12, 13, 14, 18, 28, 93.6) → three: 13 small, 16 body, one display size for the h1 (48 mobile / 93.6 desktop).
+- Small UI text at 11.5–14px (brand sub, nav, buttons, chips, status, caption, strip, mobile bar) → 13px or 16px; brand name 22px → 16px; hero lead 18px → 16px; the enquiry preview block 14px → 13px.
+- Nine corner radii on the first screen (2, 3, 4, 8, 10, 12, 16px, 999px, 50%) → one stated scale: 4px for surfaces, controls and inputs, 999px for pills and round markers, 0 for the status line. The only 50% left is the browser-native radio input inside the closed shortlist drawer.
+- One computed shadow on the first screen, from declarations on `.btn-primary`, `.item:hover`, `.drawer` and `.card-rail::after` → none; 0 computed shadows and 0 gradients page-wide with the drawer open.
+- Four `<p class="eyebrow">` labels ("In the shop", "How reserving works", "Find us", "Before you set off") → removed; section headings carry the structure, and the hero's single location line stays.
+- 176-character meta description → 159 characters naming the shop, address, offer and phone.
+
+**Three directions.**
+1. Rose photograph with the shortlist-to-email mechanic (picked, kept from the background-led build and tightened): full-bleed rose photograph, cream promise over the quiet side, two pill actions, 13/16/display type, 4px surfaces, no shadows.
+2. Card-rack grid as the hero: the first screen as a dense wall of card fronts — rejected: the photographs are illustrative flowers, not the shop's stock, and a grid of invented cards would imply inventory the shop has not supplied.
+3. Receipt-style enquiry builder: a till-receipt hero that fills in as you pick occasions — rejected: it turns a warm card shop into a checkout and hides the rose photograph, which is the strongest real asset.
+
+**Signature move.** The shortlist that writes itself into an email: add occasions from the rack, the drawer counts them, and "Prepare my enquiry" builds the full message with a reference, a mailto link and a copy button — nothing is sent until the visitor opens their own email app. Rejected candidates: (a) a live stock or price badge on each card — cut: no real stock or price data exists; (b) a hero carousel of the thirteen photographs — cut: one strong rose beats a carousel and the images are illustrative.
+
+**Swap, squint and blind.**
+- Swap: another card shop's name and address on the hero and footer breaks it (wrong address, wrong phone, wrong hours); the rose photograph, the occasion chips and the shortlist enquiry are this shop's real material.
+- Squint: at 110px the rose photograph, the two-line serif headline, the cream pill button and the mobile bar survive; blurred, the cream pill and the headline block remain.
+- Blind: not run for this page in this pass; self-review only.
+
+**Finish-rule counts (first screen, measured in Chrome at 390×844 and 1440×900).**
+
+| Rule | Before | After |
+| --- | --- | --- |
+| Text sizes | 7 mobile (11.5, 12, 13, 14, 16, 22, 48) / 6 desktop (12, 13, 14, 18, 28, 93.6) | 3 mobile (13, 16, 48) / 3 desktop (13, 16, 93.6) |
+| Fonts | 2 (Fraunces, DM Sans) | 2 (Fraunces, DM Sans) |
+| Text colours | 5 mobile / 4 desktop | 4 (ink, ink-soft, cream, dark button text) |
+| Radii | 9 values (2, 3, 4, 8, 10, 12, 16px, 999px, 50%) | stated scale: 4px surfaces/controls/inputs, 999px pills; 50% only on the two native radio inputs in the closed drawer |
+| Shadows | 1 computed on first screen; declarations on 4 selectors | 0 computed page-wide |
+| Gradients | 0 | 0 |
+| Eyebrow labels | 4 `.eyebrow` | 0 |
+| Meta description | 176 characters | 159 characters |
+
+**Checks actually done (22 December 2026).**
+- `node --test tests/*.test.js`: 24/24 pass.
+- Chrome headless via CDP at 390×844 and 1440×900: screenshots looked at; no sideways scroll (390 / 1440); first screen 3 text sizes, 2 fonts, 4 text colours, 0 shadows, 0 gradients. Whole-page audit with the drawer open: radii only 4px, 999px and the native radio 50%; 0 shadows; 0 gradients; 2 font families.
+- States: mobile menu opens (`aria-expanded="true"`, nav flex, no overflow); "Birthday" chip shows 3 of 8 items and announces "Showing 3 occasions for Birthday."; add to shortlist sets count 1 and the drawer lists "Birthday cards"; empty submit shows "Enter the name the shop should use." with `aria-invalid` and focus on the name field; valid submit builds "Your enquiry is ready" with the mailto link and full enquiry text (13/16/24 sizes, no overflow); remove empties the shortlist; Escape closes the drawer and clears `inert`; gallery viewer opens as a native dialog and Escape closes it; no-JS first screen shows the h1 and primary button; reduced motion leaves 0 moving elements; 404 renders "Page not found" with noindex; first Tab shows the skip-link outline (solid 3px, offset 4px).
+- Mobile bar "Call" text set to the hero cream (`#fff9ee`) on the rose pill: 6.03:1 contrast, and the first screen drops to 4 text colours.
+
+**Unchecked / not done.** Cold review by a fresh reviewer; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer, owner approval or launch; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
+
+**Files changed.** index.html, polish.css, DESIGN.md, README.md.

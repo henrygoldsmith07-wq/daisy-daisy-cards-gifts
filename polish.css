@@ -35,3 +35,33 @@ details.qa p a{display:inline-block;min-height:44px;padding:10px 6px;margin:-10p
 
 /* Scroll lock while the shortlist drawer is open. */
 body.drawer-open{overflow:hidden}
+
+/* Specific-website-design pass — 22 December 2026.
+   First screen: three text sizes (13, 16, display) and two fonts.
+   Radius scale: 4px for surfaces, controls and inputs; 999px for pills and round markers; 0 for the status line.
+   No shadows. */
+.brand-name{font-size:16px}
+.brand-sub{font-size:13px}
+.nav-toggle{font-size:16px}
+.head-nav a{font-size:16px}
+.head-actions .basket-btn{font-size:16px}
+.btn,.chip{font-size:16px}
+.direction-location{font-size:13px}
+.direction-copy .intro{font-size:16px}
+.direction-actions .btn{font-size:16px;border-radius:999px}
+.status{font-size:13px}
+.hero-caption{font-size:13px}
+.strip li{font-size:13px}
+.mobile-bar a{font:500 16px var(--body)}
+.mobile-bar button{font-size:16px}
+
+.panel,.item,details.qa,.photo-card,.photo-zoom,.image-viewer,.noscript-note p,.radio,.confirmed,.split,.skip,.quantity-control button,.card-rail::after,:focus-visible{border-radius:4px}
+input,textarea{border-radius:4px!important}
+.btn,.chip,.gallery-more,.viewer-controls button,.mobile-bar a,.mobile-bar button,.nav-toggle,.head-nav a,.social,.icon-btn,.basket-count,.step-n,.mobile-bar .mb-primary{border-radius:999px}
+.status{border-radius:0}
+
+.drawer,.item:hover,.btn-primary,.card-rail::after{box-shadow:none}
+.photo-hero .hero-caption{font-size:13px}
+.photo-hero .direction-copy .intro{font-size:16px}
+.mobile-bar .mb-primary{color:#fff9ee!important}
+.request-copy{border-radius:4px;font-size:13px}
