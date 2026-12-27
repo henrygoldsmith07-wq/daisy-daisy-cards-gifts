@@ -257,6 +257,39 @@ test('shortlist sanitizer rejects malformed or duplicated stored data', () => {
   assert.equal(sanitize(Array.from({ length: 40 }, (_, i) => ({ name: 'n' + i, group: 'Cards', qty: 1 }))).length, 20);
 });
 
+test('404 page is branded, CSP-protected and uses only facts from the home page', () => {
+  const page = read('404.html');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  const base = new URL(canonical).pathname;
+  const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.ok(page.includes(`http-equiv="Content-Security-Policy" content="${csp}"`), '404 page must carry the same strict CSP as the home page');
+  assert.ok(page.includes('<meta name="viewport" content="width=device-width, initial-scale=1.0">'), '404 page needs the viewport meta');
+  assert.ok(page.includes('<meta name="robots" content="noindex, nofollow">'), '404 page stays out of search until launch');
+  assert.ok(/<body\b/.test(page), '404 page needs an explicit body element');
+  assert.equal((page.match(/<h1\b/gi) || []).length, 1, '404 page needs exactly one h1');
+  assert.equal((page.match(/\sstyle="/g) || []).length, 0, 'no inline style attributes on the 404 page');
+  assert.equal((page.match(/<script\b/gi) || []).length, 0, '404 page needs no scripts');
+  assert.ok(page.includes(`href="${base}"`), '404 page links back to the site root');
+  assert.ok(page.includes('href="tel:+442920756793"'), '404 page offers the shop phone');
+  assert.ok(page.includes(`href="${base}site.css"`), '404 page loads the site stylesheet from the deployment base path');
+  assert.ok(page.includes(`href="${base}404.css"`), '404 page loads its layout stylesheet');
+  assert.ok(fs.existsSync(path.join(root, '404.css')), '404 layout stylesheet exists');
+  for (const m of page.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    const url = m[1];
+    if (/^(https?:|mailto:|tel:|#)/i.test(url)) continue;
+    assert.ok(url.startsWith(base), `404 asset ${url} must sit under ${base}`);
+    const rel = url.slice(base.length);
+    if (rel) assert.ok(fs.existsSync(path.join(root, rel)), `missing 404 asset ${url}`);
+  }
+  for (const m of page.matchAll(/<(?:link|script|img)\b[^>]*\b(?:src|href)="(https?:[^"]+)"/g)) {
+    assert.fail(`404 page must not load external assets: ${m[1]}`);
+  }
+  for (const fact of ['17 Station Road', 'Llanishen', 'Cardiff CF14 5LS', '029 2075 6793', 'rebekahellaltd@gmail.com', '09:00 – 17:00', '09:00 – 16:00', 'Closed']) {
+    assert.ok(html.includes(fact), `home page missing fact ${fact}`);
+    assert.ok(page.includes(fact), `404 page missing fact ${fact}`);
+  }
+});
+
 test('form validation contract', () => {
   const app = read('app.js');
   assert.ok(read('refinement.js').includes("photo.setAttribute('width','1200')"));
