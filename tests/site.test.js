@@ -81,7 +81,7 @@ test('no inline style attributes and both fonts are preloaded', () => {
 });
 
 test('all JavaScript parses', () => {
-  for (const file of ['app.js', 'shortlist.js', 'direction.js', 'refinement.js', 'serve.js']) {
+  for (const file of ['app.js', 'shortlist.js', 'hours.js', 'direction.js', 'refinement.js', 'serve.js']) {
     assert.doesNotThrow(() => new vm.Script(read(file), { filename: file }));
   }
 });
@@ -288,6 +288,31 @@ test('404 page is branded, CSP-protected and uses only facts from the home page'
     assert.ok(html.includes(fact), `home page missing fact ${fact}`);
     assert.ok(page.includes(fact), `404 page missing fact ${fact}`);
   }
+});
+
+
+test('shop status is derived from the published hours in Europe/London', () => {
+  const scope = { globalThis: {} };
+  vm.createContext(scope);
+  new vm.Script(read('hours.js')).runInContext(scope);
+  const status = scope.globalThis.DDShopStatus;
+  assert.equal(typeof status, 'function');
+  const at = iso => { const s = status(new Date(iso)); return { open: s.open, text: s.text }; };
+  assert.deepEqual(at('2026-12-28T10:00:00Z'), { open: true, text: 'Open now · closes 17:00' });
+  assert.deepEqual(at('2026-12-28T16:59:00Z'), { open: true, text: 'Open now · closes 17:00' });
+  assert.deepEqual(at('2026-12-28T17:00:00Z'), { open: false, text: 'Closed · opens tomorrow at 09:00' });
+  assert.deepEqual(at('2026-12-28T08:59:00Z'), { open: false, text: 'Closed · opens 09:00 today' });
+  assert.deepEqual(at('2026-12-26T15:30:00Z'), { open: true, text: 'Open now · closes 16:00' });
+  assert.deepEqual(at('2026-12-26T16:05:00Z'), { open: false, text: 'Closed · opens Mon at 09:00' });
+  assert.deepEqual(at('2026-12-27T12:00:00Z'), { open: false, text: 'Closed · opens tomorrow at 09:00' });
+  assert.deepEqual(at('2026-07-06T07:30:00Z'), { open: false, text: 'Closed · opens 09:00 today' });
+  assert.deepEqual(at('2026-07-06T08:00:00Z'), { open: true, text: 'Open now · closes 17:00' });
+});
+
+test('hours.js loads before app.js and the hero status uses it', () => {
+  assert.ok(html.indexOf('src="shortlist.js"') < html.indexOf('src="hours.js"'));
+  assert.ok(html.indexOf('src="hours.js"') < html.indexOf('src="app.js"'));
+  assert.ok(read('app.js').includes('DDShopStatus(new Date())'));
 });
 
 test('form validation contract', () => {
