@@ -78,3 +78,7 @@
   .confirmed{ background: #1c2b24; border-color: #2f4638; color: var(--text); }
   .mobile-bar{ background: var(--base); border-color: var(--rule); }
 }
+
+/* Today's row in the hours table (app.js sets aria-current="date"). */
+.hours tr[aria-current="date"] th{ color: var(--accent); font-weight: 700; }
+.hours tr[aria-current="date"] td{ color: var(--text); font-weight: 600; }

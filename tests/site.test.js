@@ -297,6 +297,8 @@ test('shop status is derived from the published hours in Europe/London', () => {
   new vm.Script(read('hours.js')).runInContext(scope);
   const status = scope.globalThis.DDShopStatus;
   assert.equal(typeof status, 'function');
+  assert.equal(status(new Date('2026-12-28T10:00:00Z')).day, 1);
+  assert.equal(status(new Date('2026-12-27T12:00:00Z')).day, 0);
   const at = iso => { const s = status(new Date(iso)); return { open: s.open, text: s.text }; };
   assert.deepEqual(at('2026-12-28T10:00:00Z'), { open: true, text: 'Open now · closes 17:00' });
   assert.deepEqual(at('2026-12-28T16:59:00Z'), { open: true, text: 'Open now · closes 17:00' });
@@ -313,6 +315,7 @@ test('hours.js loads before app.js and the hero status uses it', () => {
   assert.ok(html.indexOf('src="shortlist.js"') < html.indexOf('src="hours.js"'));
   assert.ok(html.indexOf('src="hours.js"') < html.indexOf('src="app.js"'));
   assert.ok(read('app.js').includes('DDShopStatus(new Date())'));
+  assert.ok(read('app.js').includes("setAttribute('aria-current','date')"));
 });
 
 

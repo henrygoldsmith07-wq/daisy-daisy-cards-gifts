@@ -61,3 +61,7 @@ The hero status line now uses the page's own published hours instead of static t
 
 ## 29 December 2026 — design bar pass
 Design bar pass (Henry, 29 Dec): one strong anchor per screen, one accent colour, real materials and soft shadows, big numerals, one idea per screen, plus the unslop, taste and dark-mode rules. New `design.css` (loaded last in `index.html`, and linked from `404.html`) adds: a two-step soft shadow scale (`--shadow-1`, `--shadow-2`) on cards, panels, FAQ rows and gallery photos, with a lift on hover; big numerals for the three steps (46 px Fraunces in the accent colour, 22 px Fraunces headings); the hero status as a pill with a green dot when open and a rose dot when closed; a `prefers-color-scheme: dark` theme following the dark-mode rules (tinted black, lighter surfaces, softened accent, ~90% white text, thin light top edge on cards, dimmed bright photos); and the shaded `#how` / `#questions` background warmed to #f3ede3 (was the cool #edf2f6 left from an earlier palette). `node --test tests/*.test.js` passes 28/28 (new design-layer contract test). Phone-size before/after screenshots (390 × 844, light and dark): `D:\openbot-scratch\OPEN-93\before-fold.png`, `after-fold.png`, `after-dark-fold.png`, `el-how-light.png`.
+
+
+## 29 December 2026 — today's row in the opening hours table
+`DDShopStatus` now also returns the Europe/London day index; `app.js` marks today's row in `#hours-table` with `aria-current="date"` and `design.css` colours it in the accent colour. `node --test tests/*.test.js` passes 28/28.
