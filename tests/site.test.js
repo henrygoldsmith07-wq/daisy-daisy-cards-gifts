@@ -11,7 +11,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const html = read('index.html');
-const cssFiles = ['site.css', 'refinement.css', 'finishing.css', 'hero-background.css', 'polish.css'];
+const cssFiles = ['site.css', 'refinement.css', 'finishing.css', 'hero-background.css', 'polish.css', 'design.css'];
 const css = cssFiles.map(read).join('\n');
 
 function jpegSize(file) {
@@ -313,6 +313,16 @@ test('hours.js loads before app.js and the hero status uses it', () => {
   assert.ok(html.indexOf('src="shortlist.js"') < html.indexOf('src="hours.js"'));
   assert.ok(html.indexOf('src="hours.js"') < html.indexOf('src="app.js"'));
   assert.ok(read('app.js').includes('DDShopStatus(new Date())'));
+});
+
+
+test('design layer loads last and carries the design bar tokens', () => {
+  assert.ok(html.includes('<link rel="stylesheet" href="design.css">'));
+  assert.ok(html.indexOf('href="polish.css"') < html.indexOf('href="design.css"'), 'design.css must load after polish.css');
+  const design = read('design.css');
+  for (const token of ['--shadow-1', '.steps .step-n', 'prefers-color-scheme: dark', 'box-shadow: var(--shadow-1)']) {
+    assert.ok(design.includes(token), `design.css missing ${token}`);
+  }
 });
 
 test('form validation contract', () => {

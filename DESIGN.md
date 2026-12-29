@@ -114,3 +114,8 @@ Henry requested photographs as backgrounds. Daisy and Honeybee now use the exist
 **Unchecked / not done.** Cold review by a fresh reviewer; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer, owner approval or launch; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
 
 **Files changed.** index.html, polish.css, DESIGN.md, README.md.
+
+
+## 29 December 2026 — design bar pass
+
+New `design.css`, loaded last: soft shadow scale on cards, panels and photos; big Fraunces step numerals; hero status pill; dark theme via `prefers-color-scheme` (tinted black `#121814`, lighter surfaces `#1b2420`, softened accent `#8fb8a3`, ~90% white text, thin light top edge, dimmed photos); warm `#f3ede3` tint on the shaded sections. All facts unchanged; no new business content.
