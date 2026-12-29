@@ -23,19 +23,19 @@
     const { day, minutes } = localParts(now || new Date());
     const today = HOURS[day];
     if (today && minutes >= today[0] && minutes < today[1]) {
-      return { open: true, text: 'Open now · closes ' + clock(today[1]) };
+      return { open: true, day, text: 'Open now · closes ' + clock(today[1]) };
     }
     for (let ahead = 0; ahead <= 7; ahead++) {
       const index = (day + ahead) % 7;
       const hours = HOURS[index];
       if (!hours) continue;
       if (ahead === 0) {
-        if (minutes < hours[0]) return { open: false, text: 'Closed · opens ' + clock(hours[0]) + ' today' };
+        if (minutes < hours[0]) return { open: false, day, text: 'Closed · opens ' + clock(hours[0]) + ' today' };
         continue;
       }
-      return { open: false, text: 'Closed · opens ' + (ahead === 1 ? 'tomorrow' : DAY_NAMES[index]) + ' at ' + clock(hours[0]) };
+      return { open: false, day, text: 'Closed · opens ' + (ahead === 1 ? 'tomorrow' : DAY_NAMES[index]) + ' at ' + clock(hours[0]) };
     }
-    return { open: false, text: 'Closed' };
+    return { open: false, day, text: 'Closed' };
   }
 
   global.DDShopStatus = status;
