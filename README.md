@@ -65,3 +65,8 @@ Design bar pass (Henry, 29 Dec): one strong anchor per screen, one accent colour
 
 ## 29 December 2026 — today's row in the opening hours table
 `DDShopStatus` now also returns the Europe/London day index; `app.js` marks today's row in `#hours-table` with `aria-current="date"` and `design.css` colours it in the accent colour. `node --test tests/*.test.js` passes 28/28.
+
+## 30 December 2026 - browser-compat clean-up (Round 5)
+- direction.js drops the MediaQueryList.addListener fallback left over from Safari 14 and earlier (2020): the 801px breakpoint listener now registers with addEventListener only, so widening past the mobile breakpoint still closes the open menu through one code path. A contract check in tests/site.test.js asserts the branch stays gone.
+- Re-audited every loaded script, stylesheet and the markup for other retired-browser branches: none remain. experience.js, visit-collection.js/.css and direction.css are still unloaded and stay in the repository as historical source per the owner 16 November decision.
+- No visible change. node --test tests/*.test.js passes 29/29.
