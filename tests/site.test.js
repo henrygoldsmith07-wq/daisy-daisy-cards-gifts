@@ -269,6 +269,7 @@ test('404 page is branded, CSP-protected and uses only facts from the home page'
   assert.equal((page.match(/<h1\b/gi) || []).length, 1, '404 page needs exactly one h1');
   assert.equal((page.match(/\sstyle="/g) || []).length, 0, 'no inline style attributes on the 404 page');
   assert.equal((page.match(/<script\b/gi) || []).length, 0, '404 page needs no scripts');
+  assert.ok(!/&copy;s*d{4}/.test(page), '404 page must not hard-code a year: it loads no script to keep it current');
   assert.ok(page.includes(`href="${base}"`), '404 page links back to the site root');
   assert.ok(page.includes('href="tel:+442920756793"'), '404 page offers the shop phone');
   assert.ok(page.includes(`href="${base}site.css"`), '404 page loads the site stylesheet from the deployment base path');

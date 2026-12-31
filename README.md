@@ -70,3 +70,7 @@ Design bar pass (Henry, 29 Dec): one strong anchor per screen, one accent colour
 - direction.js drops the MediaQueryList.addListener fallback left over from Safari 14 and earlier (2020): the 801px breakpoint listener now registers with addEventListener only, so widening past the mobile breakpoint still closes the open menu through one code path. A contract check in tests/site.test.js asserts the branch stays gone.
 - Re-audited every loaded script, stylesheet and the markup for other retired-browser branches: none remain. experience.js, visit-collection.js/.css and direction.css are still unloaded and stay in the repository as historical source per the owner 16 November decision.
 - No visible change. node --test tests/*.test.js passes 29/29.
+
+## 30 December 2026 - the 404 page stops printing a year (Round 6)
+- The home page footer prints #year, which app.js sets from the visitor clock, so it rolls over on its own. The 404 page had a typed 2026 and loads no scripts, so it would have gone stale on 1 January: the year is dropped there.
+- A contract check in the 404 test now fails if a four-digit year is hard-coded back into that page. node --test tests/*.test.js passes 29/29.
