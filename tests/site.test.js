@@ -339,3 +339,10 @@ test('form validation contract', () => {
   assert.ok(app.includes('mailto:rebekahellaltd@gmail.com'));
   assert.ok(app.includes("not([tabindex=\"-1\"])"), 'honeypot must stay out of the focus trap');
 });
+
+test('loaded scripts drop the retired MediaQueryList.addListener fallback', () => {
+  const dir = read('direction.js');
+  assert.ok(!dir.includes('addListener'), 'the legacy addListener branch is dead in every supported browser');
+  assert.ok(dir.includes("matchMedia('(min-width:801px)').addEventListener('change',closeMenu)"), 'widening past the mobile breakpoint must still close the menu');
+  assert.ok(!read('refinement.js').includes('addListener'));
+});
