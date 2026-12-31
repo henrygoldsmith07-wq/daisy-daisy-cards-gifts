@@ -65,3 +65,7 @@ Design bar pass (Henry, 29 Dec): one strong anchor per screen, one accent colour
 
 ## 29 December 2026 — today's row in the opening hours table
 `DDShopStatus` now also returns the Europe/London day index; `app.js` marks today's row in `#hours-table` with `aria-current="date"` and `design.css` colours it in the accent colour. `node --test tests/*.test.js` passes 28/28.
+
+## 30 December 2026 - the 404 page stops printing a year (Round 6)
+- The home page footer prints #year, which app.js sets from the visitor clock, so it rolls over on its own. The 404 page had a typed 2026 and loads no scripts, so it would have gone stale on 1 January: the year is dropped there.
+- A contract check in the 404 test now fails if a four-digit year is hard-coded back into that page. node --test tests/*.test.js passes 28/28.
